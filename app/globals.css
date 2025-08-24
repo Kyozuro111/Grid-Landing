@@ -1,0 +1,89 @@
+/* app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg: #0b0f16;
+  --panel:#0f1723;
+  --fg:#e8f5f2;
+  --muted:#a7bcc9;
+  --teal:#21e6c1;
+  --blue:#278ea5;
+}
+
+html,body{height:100%}
+body{
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(33,230,193,.08), transparent 60%),
+    radial-gradient(900px 500px at 100% 10%, rgba(39,142,165,.08), transparent 60%),
+    var(--bg);
+  color: var(--fg);
+}
+
+/* layout helpers */
+.container-grid{ max-width: 1120px; margin: 0 auto; padding: 0 1.2rem; }
+.section{ padding: 5rem 0 3rem; }
+
+/* type scale */
+h1{ font-weight: 900; font-size: clamp(2.3rem, 3.5vw, 3.8rem); letter-spacing:-.02em; }
+h2{ font-weight: 800; font-size: clamp(1.4rem, 2.2vw, 2rem); }
+
+p{ color:#c8d7d3; line-height:1.7 }
+
+/* top nav links — to & đẹp hơn */
+.nav-link{
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: var(--muted);
+  transition: color .2s ease, text-shadow .2s ease, transform .2s ease;
+  font-size: 15.5px;
+}
+@media (min-width: 900px){
+  .nav-link{ font-size: 16.8px; }
+}
+.nav-link:hover{
+  color: #e8f5f2;
+  text-shadow: 0 0 14px rgba(46,230,193,.25);
+  transform: translateY(-1px);
+}
+
+/* pills & buttons */
+.badge{
+  display:inline-flex; gap:.5rem; padding: .35rem .7rem;
+  border-radius:999px; border:1px solid rgba(33,230,193,.35);
+  background: rgba(16,24,35,.5); color:#9feadd; font-weight:700;
+  text-transform:uppercase; font-size:.78rem; letter-spacing:.06em;
+}
+
+.btn{
+  display:inline-flex; gap:.6rem; padding:.9rem 1.1rem;
+  border-radius:12px; border:1px solid rgba(46, 242, 198, .18);
+  background: rgba(12,20,32,.6); color:var(--fg); font-weight:800;
+  transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+  cursor: pointer;
+}
+.btn:hover{ transform: translateY(-1px); box-shadow:0 8px 28px rgba(33,230,193,.14); }
+
+.btn-primary{
+  background: linear-gradient(90deg, var(--teal), var(--blue) 70%);
+  color:#071a1e; border-color:transparent;
+}
+.btn-primary:hover{ box-shadow: 0 10px 34px rgba(33,230,193,.22); }
+
+.hero-panel{
+  background: linear-gradient(180deg,#0f1723, #0b111c);
+  border:1px solid rgba(120,180,190,.15);
+  border-radius: 22px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(33,230,193,.08);
+  overflow:hidden;
+}
+
+/* tiny glow dots behind hero title */
+.glow{
+  position:absolute; inset:-30% -10% auto -10%; height:420px; pointer-events:none;
+  background: radial-gradient(500px 180px at 12% 30%, rgba(33,230,193,.12), transparent 60%),
+              radial-gradient(400px 200px at 80% 20%, rgba(39,142,165,.12), transparent 60%);
+  filter: blur(40px);
+  opacity:.8;
+}
